@@ -428,10 +428,45 @@ button {
 }
 
 .hero-img {
+  position: absolute;
+  top: 0;
+  right: 0;
   width: 58%;
   height: 100%;
   object-fit: cover;
   object-position: center 18%;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.4s ease-in-out, transform 6s ease-out;
+}
+
+.hero-img.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-dots {
+  position: absolute;
+  right: 32px;
+  bottom: 24px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(31, 27, 24, 0.25);
+  transition: all var(--transition);
+}
+
+.hero-dot.active {
+  width: 24px;
+  background: var(--rose-accent);
+  border-color: var(--rose-accent);
 }
 
 .hero-gradient {

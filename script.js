@@ -586,8 +586,41 @@ function initStorySlideshow() {
   startTimer();
 }
 
+// Landing Page Hero Smooth Crossfade Slideshow
+function initHeroSlideshow() {
+  const slides = document.querySelectorAll('#heroSlideshow .hero-img');
+  const dots = document.querySelectorAll('#heroDots .hero-dot');
+  if (slides.length <= 1) return;
+
+  let current = 0;
+  let timerId = null;
+
+  function goToSlide(index) {
+    slides[current].classList.remove('active');
+    if (dots[current]) dots[current].classList.remove('active');
+    current = (index + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    if (dots[current]) dots[current].classList.add('active');
+  }
+
+  function startHeroTimer() {
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(() => goToSlide(current + 1), 5000);
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      goToSlide(Number(dot.dataset.heroSlide));
+      startHeroTimer();
+    });
+  });
+
+  startHeroTimer();
+}
+
 // Init
 document.getElementById('currentYear').textContent = new Date().getFullYear();
 updateWishlistBadge();
 renderProducts();
+initHeroSlideshow();
 initStorySlideshow();
