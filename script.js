@@ -470,7 +470,124 @@ document.getElementById('bookingForm').addEventListener('submit', e => {
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
 });
 
+// Shop & Atelier 3-Slot Slideshow (4-second rotation: Right-Down -> Top, Top -> Left-Down, New -> Right-Down)
+const SHOP_SLIDES = [
+  {
+    src: '10th ann.jpg',
+    alt: "Ms. Tharika Weerawardena, Founder & Creative Director of Lily's Bridals",
+    caption: 'Founder & Creative Director — Ms. Tharika Weerawardena'
+  },
+  {
+    src: 'shop2.jpg',
+    alt: "Lily's Bridals Moratuwa boutique interior with bridal robes and gowns",
+    caption: 'Bridal Robes & Boutique'
+  },
+  {
+    src: 'shop3.jpg',
+    alt: "Private bridal fitting room at Lily's Bridals Katubedda",
+    caption: 'Private Fitting Suite'
+  },
+  {
+    src: 'shop6.jpg',
+    alt: "Curated bridal gown racks inside Lily's Bridals Moratuwa",
+    caption: 'Katubedda Gown Gallery'
+  },
+  {
+    src: 'shop7.jpg',
+    alt: "In-house tailoring and couture atelier at Lily's Bridals",
+    caption: 'In-House Couture Atelier'
+  },
+  {
+    src: 'shop8.jpg',
+    alt: "Signature bridal collection display at Lily's Bridals",
+    caption: 'Signature Gown Collection'
+  },
+  {
+    src: 'shop.jpg',
+    alt: "Lily's Bridals signature gold crest wall at the boutique",
+    caption: "Lily's Bridals — Est. 2015"
+  },
+  {
+    src: 'shop1.jpg',
+    alt: "Private bridal consultation desk at Lily's Bridals",
+    caption: '1-on-1 Bridal Consultation'
+  },
+  {
+    src: 'shop4.jpg',
+    alt: "Bridal fitting mirror and gown salon at Lily's Bridals",
+    caption: 'Bespoke Fitting Salon'
+  },
+  {
+    src: '10th ann2.jpg',
+    alt: "Lily's Bridals 10th anniversary celebration with brides and team",
+    caption: '10+ Years of Bridal Elegance'
+  },
+  {
+    src: '10th ann 4.jpg',
+    alt: "Tharika Weerawardena founder story and Lily's Bridals lookbook",
+    caption: 'Crafted with Love in Sri Lanka'
+  },
+  {
+    src: 'shop10n.jpg',
+    alt: "Lily's Bridals anniversary milestone celebration",
+    caption: 'Milestone Celebrations'
+  }
+];
+
+function initStorySlideshow() {
+  const gallery = document.getElementById('storyGallery');
+  const slotMain = document.getElementById('storySlotMain');
+  const slotLeft = document.getElementById('storySlotLeft');
+  const slotRight = document.getElementById('storySlotRight');
+  if (!gallery || !slotMain || !slotLeft || !slotRight) return;
+
+  let mainIdx = 0;
+  let leftIdx = 1;
+  let rightIdx = 2;
+  let nextIdx = 3;
+  let timerId = null;
+
+  function applySlot(slotEl, slide, animClass) {
+    const img = slotEl.querySelector('img');
+    const cap = slotEl.querySelector('.photo-caption, .sub-caption');
+    slotEl.classList.remove('anim-up-in', 'anim-left-in', 'anim-right-in');
+    void slotEl.offsetWidth; // trigger reflow for clean CSS animation restart
+    img.src = slide.src;
+    img.alt = slide.alt;
+    if (cap) cap.textContent = slide.caption;
+    slotEl.classList.add(animClass);
+  }
+
+  function advanceSlides() {
+    const prevMain = mainIdx;
+    const prevRight = rightIdx;
+
+    // Right-down comes UP to Top; Top goes to Left-down; New image enters Right-down
+    mainIdx = prevRight;
+    leftIdx = prevMain;
+    rightIdx = nextIdx;
+    nextIdx = (nextIdx + 1) % SHOP_SLIDES.length;
+
+    applySlot(slotMain, SHOP_SLIDES[mainIdx], 'anim-up-in');
+    applySlot(slotLeft, SHOP_SLIDES[leftIdx], 'anim-left-in');
+    applySlot(slotRight, SHOP_SLIDES[rightIdx], 'anim-right-in');
+  }
+
+  function startTimer() {
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(advanceSlides, 4000);
+  }
+
+  gallery.addEventListener('mouseenter', () => {
+    if (timerId) clearInterval(timerId);
+  });
+  gallery.addEventListener('mouseleave', startTimer);
+
+  startTimer();
+}
+
 // Init
 document.getElementById('currentYear').textContent = new Date().getFullYear();
 updateWishlistBadge();
 renderProducts();
+initStorySlideshow();
