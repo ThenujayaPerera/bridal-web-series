@@ -586,34 +586,58 @@ function initStorySlideshow() {
   startTimer();
 }
 
-// Landing Page Hero Smooth Crossfade Slideshow
+// Landing Page Hero Smooth Crossfade Slideshow with Look Card & Progress Bar
 function initHeroSlideshow() {
   const slides = document.querySelectorAll('#heroSlideshow .hero-img');
-  const dots = document.querySelectorAll('#heroDots .hero-dot');
+  const titleEl = document.getElementById('heroLookTitle');
+  const subEl = document.getElementById('heroLookSub');
+  const counterEl = document.getElementById('heroSlideCounter');
+  const progressBar = document.getElementById('heroProgressBar');
+  const prevBtn = document.getElementById('heroPrevBtn');
+  const nextBtn = document.getElementById('heroNextBtn');
   if (slides.length <= 1) return;
 
   let current = 0;
   let timerId = null;
 
+  function restartProgress() {
+    if (!progressBar) return;
+    progressBar.classList.remove('running');
+    void progressBar.offsetWidth;
+    progressBar.classList.add('running');
+  }
+
   function goToSlide(index) {
     slides[current].classList.remove('active');
-    if (dots[current]) dots[current].classList.remove('active');
     current = (index + slides.length) % slides.length;
-    slides[current].classList.add('active');
-    if (dots[current]) dots[current].classList.add('active');
+    const activeSlide = slides[current];
+    activeSlide.classList.add('active');
+
+    if (titleEl) titleEl.textContent = activeSlide.dataset.lookTitle || '';
+    if (subEl) subEl.textContent = activeSlide.dataset.lookSub || '';
+    if (counterEl) counterEl.textContent = `0${current + 1} / 0${slides.length}`;
+    restartProgress();
   }
 
   function startHeroTimer() {
     if (timerId) clearInterval(timerId);
+    restartProgress();
     timerId = setInterval(() => goToSlide(current + 1), 5000);
   }
 
-  dots.forEach(dot => {
-    dot.addEventListener('click', () => {
-      goToSlide(Number(dot.dataset.heroSlide));
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      goToSlide(current - 1);
       startHeroTimer();
     });
-  });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      goToSlide(current + 1);
+      startHeroTimer();
+    });
+  }
 
   startHeroTimer();
 }
