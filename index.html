@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lily's Bridals | Timeless Bridal Elegance Since 2015 — Moratuwa, Sri Lanka</title>
+  <meta name="description" content="Lily's Bridals in Katubedda, Moratuwa, Sri Lanka. Custom bridal gowns, bridal sarees, Kandyan heritage, veils, robes, and evening wear crafted with love since 2015. 421+ 5-star reviews." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <a href="#visit" class="top-bar-link">
+        <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>BOOK APPOINTMENT</span>
+      </a>
+      <p class="top-bar-center">
+        <span>CUSTOM FITTINGS</span>
+        <span class="dot">•</span>
+        <span>PRIVATE APPOINTMENTS</span>
+        <span class="dot">•</span>
+        <span class="highlight-sale">11-YEAR ANNIVERSARY SALE NOW ON</span>
+      </p>
+      <div class="top-bar-right">
+        <a href="tel:+94759709352" class="top-bar-link">075 970 9352</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#" class="brand-lockup" aria-label="Lily's Bridals Home">
+        <img src="assets/logo.jpg" alt="Lily's Bridals Logo" class="brand-logo-img" />
+        <div class="brand-text">
+          <span class="brand-name">LILY'S</span>
+          <span class="brand-sub">BRIDALS</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#collections" class="nav-link" data-filter-nav="Bridal Dress">BRIDAL GOWNS</a>
+        <a href="#collections" class="nav-link" data-filter-nav="All">COLLECTIONS</a>
+        <a href="#collections" class="nav-link" data-filter-nav="Veils & Robes">VEILS &amp; ROBES</a>
+        <a href="#story" class="nav-link">OUR STORY</a>
+        <a href="#visit" class="nav-link">VISIT US</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggleBtn" aria-label="Search collections" title="Search collections">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn wishlist-trigger" id="wishlistOpenBtn" aria-label="Saved dresses" title="Saved dresses">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+        <a href="#visit" class="icon-btn" aria-label="Book fitting" title="Book private fitting">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-drawer" id="searchDrawer" hidden>
+      <div class="container search-drawer-inner">
+        <input type="search" id="searchInput" placeholder="Search gowns, sarees, Kandyan, veils, robes..." aria-label="Search bridal designs" />
+        <button type="button" class="btn-text" id="searchClearBtn">Clear</button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#collections" class="mobile-nav-link" data-filter-nav="Bridal Dress">Bridal Gowns</a>
+      <a href="#collections" class="mobile-nav-link" data-filter-nav="All">All Collections</a>
+      <a href="#collections" class="mobile-nav-link" data-filter-nav="Bridal Saree & Kandyan">Bridal Saree &amp; Kandyan</a>
+      <a href="#collections" class="mobile-nav-link" data-filter-nav="Veils & Robes">Veils &amp; Robes</a>
+      <a href="#story" class="mobile-nav-link">Our Story</a>
+      <a href="#visit" class="mobile-nav-link">Visit &amp; Book Fitting</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="587104607_1288317540007285_6144018576222310916_n.jpg" alt="Smiling Sri Lankan bride in custom off-shoulder lace bridal gown by Lily's Bridals" class="hero-img" />
+        <div class="hero-gradient"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <p class="eyebrow">CRAFTING TIMELESS BRIDAL ELEGANCE SINCE 2015</p>
+          <h1 class="hero-title">
+            YOUR<br />
+            DREAM DRESS<br />
+            <span class="accent-rose">AWAITS.</span>
+          </h1>
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="line"></span>
+            <span class="fleur">✦</span>
+            <span class="line"></span>
+          </div>
+          <p class="hero-subtitle">
+            Every stitch tells a story, every detail creates a dream. Custom-designed bridal gowns, sarees, and couture crafted with love in Moratuwa.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#collections" class="btn-primary">
+              <span>FIND YOUR DRESS</span>
+              <span class="arrow">→</span>
+            </a>
+            <a href="https://wa.me/94759709352?text=Hi%20Lily's%20Bridals%2C%20I%20would%20like%20to%20book%20a%20private%20bridal%20fitting." target="_blank" rel="noopener" class="btn-ghost">
+              WHATSAPP FITTING
+            </a>
+          </div>
+
+          <div class="hero-pillars">
+            <div class="pillar">
+              <div class="pillar-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M2 9h20M12 21 8 9l4-6 4 6Z"/></svg>
+              </div>
+              <div>
+                <strong>PREMIUM QUALITY</strong>
+                <span>Finest laces &amp; bespoke details</span>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2a3 3 0 0 0-3 3v2l-3 5v9h12v-9l-3-5V5a3 3 0 0 0-3-3Z"/><path d="M9 12h6"/></svg>
+              </div>
+              <div>
+                <strong>CUSTOM FIT</strong>
+                <span>Every fitting is a promise</span>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              </div>
+              <div>
+                <strong>421+ 5-STAR REVIEWS</strong>
+                <span>Loved across Sri Lanka</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Bridal Edit (Collections Grid) -->
+    <section class="section collections-section" id="collections">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header-spacer"></div>
+          <div class="section-header-center">
+            <p class="eyebrow">THE BRIDAL EDIT</p>
+            <h2 class="section-title">CURATED. ELEGANT. TIMELESS.</h2>
+          </div>
+          <div class="section-header-action">
+            <button type="button" class="btn-outline" id="viewAllBtn">
+              <span>VIEW ALL COLLECTIONS</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-tabs" role="tablist" aria-label="Collection Categories">
+          <button class="filter-tab active" data-category="All" role="tab" aria-selected="true">All Designs (15)</button>
+          <button class="filter-tab" data-category="Bridal Dress" role="tab">Bridal Dress</button>
+          <button class="filter-tab" data-category="Bridal Saree & Kandyan" role="tab">Bridal Saree &amp; Kandyan</button>
+          <button class="filter-tab" data-category="Veils & Robes" role="tab">Veils &amp; Robes</button>
+          <button class="filter-tab" data-category="Evening & Bridal Party" role="tab">Evening &amp; Bridal Party</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="product-grid" id="productGrid">
+          <!-- Cards rendered dynamically by script.js -->
+        </div>
+
+        <div class="grid-footer-actions" id="gridFooterActions">
+          <button type="button" class="btn-outline" id="toggleShowMoreBtn">
+            <span>EXPLORE ALL 15 SIGNATURE DESIGNS</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secondary Editorial Split Banner -->
+    <section class="editorial-banner">
+      <div class="editorial-media">
+        <img src="587118316_1287480116757694_1083398577399119129_n.jpg" alt="Bride in cathedral-length veil and custom gown by Lily's Bridals" />
+        <div class="editorial-gradient"></div>
+      </div>
+      <div class="container editorial-container">
+        <div class="editorial-content">
+          <h2 class="editorial-title">
+            THE ONE<br />
+            YOU'VE ALWAYS<br />
+            <span class="accent-rose">IMAGINED.</span>
+          </h2>
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="line"></span>
+            <span class="fleur">✦</span>
+            <span class="line"></span>
+          </div>
+          <p class="editorial-copy">
+            Feel beautiful, confident, and comfortable on your special day with a bridal gown designed perfectly for you — without compromising on comfort.
+          </p>
+          <a href="#visit" class="btn-primary">
+            <span>BOOK A PRIVATE APPOINTMENT</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Pillars Strip -->
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <a href="https://share.google/oWZfPI89hvf2M3LLu" target="_blank" rel="noopener" class="trust-item">
+          <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div>
+            <strong>421+ 5-STAR REVIEWS</strong>
+            <span>Verified Google rating</span>
+          </div>
+        </a>
+        <div class="trust-item">
+          <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h18v10H3z"/><path d="M7 7V4h10v3"/><circle cx="12" cy="12" r="2"/></svg>
+          <div>
+            <strong>EXPERT CRAFTSMANSHIP</strong>
+            <span>Care in every stitch</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/></svg>
+          <div>
+            <strong>BESPOKE ALTERATIONS</strong>
+            <span>Perfect fit guaranteed</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21a9 9 0 1 0-9-9"/><path d="M12 7v5l3 3"/></svg>
+          <div>
+            <strong>PERSONAL STYLIST</strong>
+            <span>Here to help you shine</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story & 11-Year Anniversary Atelier Section -->
+    <section class="section story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-gallery">
+          <div class="story-main-photo">
+            <img src="10th ann.jpg" alt="Ms. Tharika Weerawardena, Founder & Creative Director of Lily's Bridals" />
+            <span class="photo-caption">Founder &amp; Creative Director — Ms. Tharika Weerawardena</span>
+          </div>
+          <div class="story-sub-photos">
+            <img src="shop2.jpg" alt="Lily's Bridals Moratuwa boutique interior with bridal robes and gowns" />
+            <img src="shop3.jpg" alt="Private bridal fitting room at Lily's Bridals Katubedda" />
+          </div>
+        </div>
+
+        <div class="story-content">
+          <p class="eyebrow">MADE IN SRI LANKA • EST. 2015</p>
+          <h2 class="section-title left">ELEVEN YEARS OF BRIDAL PERFECTION</h2>
+          <p class="story-lead">
+            “Every bride deserves her dream look — crafted with passion, dedication, and an uncompromising eye for detail.”
+          </p>
+          <p class="story-body">
+            Founded in 2015 by Creative Director <strong>Ms. Tharika Weerawardena</strong>, Lily’s Bridals has grown from a cherished Moratuwa atelier into one of Sri Lanka’s most beloved bridal houses. Whether you envision a timeless Western lace ballgown, a regal Kandyan drape, or a bespoke bridesmaid ensemble, every fitting at our Katubedda boutique is a promise of perfection.
+          </p>
+
+          <div class="anniversary-callout">
+            <span class="callout-badge">SPECIAL MILESTONE</span>
+            <h3>After 11 Years — Our First-Ever Sale</h3>
+            <p>Celebrate over a decade of love and craftsmanship with exclusive anniversary offers on selected custom gowns and ready-to-wear bridal pieces in-store.</p>
+          </div>
+
+          <div class="social-stats">
+            <a href="https://www.facebook.com/colombobridalgowns" target="_blank" rel="noopener" class="stat-box">
+              <strong>115K+</strong>
+              <span>Facebook Followers</span>
+            </a>
+            <a href="https://www.instagram.com/lilysbridals/?hl=en" target="_blank" rel="noopener" class="stat-box">
+              <strong>26.9K+</strong>
+              <span>Instagram Brides</span>
+            </a>
+            <a href="https://share.google/oWZfPI89hvf2M3LLu" target="_blank" rel="noopener" class="stat-box">
+              <strong>5.0 ★</strong>
+              <span>421 Google Reviews</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit Us & Private Appointment Booking -->
+    <section class="section visit-section" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-info">
+          <p class="eyebrow">KATUBEDDA, MORATUWA</p>
+          <h2 class="section-title left">VISIT OUR BOUTIQUE</h2>
+          <p class="visit-intro">
+            Step into our serene showroom for a private 1-on-1 bridal consultation. Walk-ins are welcome during boutique hours, or reserve your dedicated fitting slot via WhatsApp.
+          </p>
+
+          <div class="info-cards">
+            <div class="info-block">
+              <h4>Boutique Address</h4>
+              <p>No 85, John Rodrigo Mawatha,<br />Katubedda, Moratuwa 10400, Sri Lanka</p>
+            </div>
+            <div class="info-block">
+              <h4>Direct Contact</h4>
+              <p>
+                WhatsApp / Mobile: <a href="tel:+94759709352">075 970 9352</a><br />
+                Telephone: <a href="tel:+94112651757">011 265 1757</a><br />
+                Email: <a href="mailto:tharikaweerawardena@gmail.com">tharikaweerawardena@gmail.com</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="hours-card">
+            <h4>Opening Hours</h4>
+            <ul class="hours-list">
+              <li><span>Monday – Friday</span><span>08:30 – 17:30</span></li>
+              <li><span>Saturday</span><span>09:00 – 18:00</span></li>
+              <li><span>Sunday</span><span>Closed / By Special Appointment</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <p class="eyebrow">PRIVATE CONSULTATION</p>
+          <h3>Reserve Your Fitting</h3>
+          <p class="booking-sub">Complete your details below to send an instant WhatsApp appointment request to our stylists.</p>
+
+          <form id="bookingForm" class="booking-form">
+            <div class="form-group">
+              <label for="brideName">Your Name</label>
+              <input type="text" id="brideName" required placeholder="e.g., Amaya Perera" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bridePhone">Phone / WhatsApp</label>
+                <input type="tel" id="bridePhone" required placeholder="07X XXX XXXX" />
+              </div>
+              <div class="form-group">
+                <label for="fittingDate">Preferred Date</label>
+                <input type="date" id="fittingDate" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="dressInterest">Collection of Interest</label>
+              <select id="dressInterest">
+                <option value="Bridal Dress (Custom / Ready-to-Wear)">Bridal Dress (Custom / Ready-to-Wear)</option>
+                <option value="Bridal Saree / Kandyan Heritage">Bridal Saree / Kandyan Heritage</option>
+                <option value="Bridal Veil & Bridal Bliss Robes">Bridal Veil &amp; Bridal Bliss Robes</option>
+                <option value="Bridesmaid / Motherly Grace / Evening Wear">Bridesmaid / Motherly Grace / Evening Wear</option>
+                <option value="Flower Girl Dress (Blossom Grace)">Flower Girl Dress (Blossom Grace)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="brideNotes">Style Notes (Optional)</label>
+              <textarea id="brideNotes" rows="3" placeholder="Share your wedding date, preferred silhouette, or gown name..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary full-width">
+              <span>REQUEST FITTING VIA WHATSAPP</span>
+              <span class="arrow">→</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.jpg" alt="Lily's Bridals Crest" class="footer-logo" />
+        <p class="footer-tagline">Crafting timeless bridal elegance since 2015. Every bride deserves her dream look.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="#collections" data-filter-nav="Bridal Dress">Bridal Dresses</a></li>
+          <li><a href="#collections" data-filter-nav="Bridal Saree & Kandyan">Bridal Saree &amp; Kandyan</a></li>
+          <li><a href="#collections" data-filter-nav="Veils & Robes">Veils &amp; Bridal Robes</a></li>
+          <li><a href="#collections" data-filter-nav="Evening & Bridal Party">Evening &amp; Bridesmaids</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/colombobridalgowns" target="_blank" rel="noopener">Facebook (115K+)</a></li>
+          <li><a href="https://www.instagram.com/lilysbridals/?hl=en" target="_blank" rel="noopener">Instagram (@lilysbridals)</a></li>
+          <li><a href="https://www.youtube.com/@lilysbridals5860" target="_blank" rel="noopener">YouTube Channel</a></li>
+          <li><a href="https://share.google/oWZfPI89hvf2M3LLu" target="_blank" rel="noopener">Google Reviews (5.0 ★)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Moratuwa Showroom</h4>
+        <p class="footer-address">
+          No 85, John Rodrigo Mawatha,<br />
+          Katubedda, Moratuwa 10400<br />
+          Sri Lanka<br /><br />
+          WhatsApp: 075 970 9352<br />
+          Tel: 011 265 1757
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear"></span> Lily’s Bridals. Made with love in Sri Lanka.</p>
+      <p>Founder &amp; Creative Director: Ms. Tharika Weerawardena</p>
+    </div>
+  </footer>
+
+  <!-- Quick View Dress Modal -->
+  <div class="modal-backdrop" id="dressModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      <div class="modal-body">
+        <div class="modal-image-wrap">
+          <img id="modalImage" src="" alt="" />
+        </div>
+        <div class="modal-details">
+          <p class="eyebrow" id="modalCategory"></p>
+          <h3 id="modalTitle" class="modal-title"></h3>
+          <p class="modal-subtitle" id="modalTagline"></p>
+          <p class="modal-desc" id="modalDesc"></p>
+          <ul class="modal-features" id="modalFeatures"></ul>
+          <div class="modal-actions">
+            <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn-primary full-width">
+              <span>INQUIRE &amp; BOOK FITTING ON WHATSAPP</span>
+              <span class="arrow">→</span>
+            </a>
+            <button type="button" class="btn-outline full-width" id="modalWishlistBtn">
+              SAVE TO MY WISHLIST
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="wishlistDrawer" hidden role="dialog" aria-modal="true" aria-label="Saved Dresses">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">YOUR CURATED LIST</p>
+          <h3>Saved Bridal Designs</h3>
+        </div>
+        <button type="button" class="modal-close" id="wishlistCloseBtn" aria-label="Close wishlist">&times;</button>
+      </div>
+      <div class="drawer-body" id="wishlistItems"></div>
+      <div class="drawer-footer">
+        <a id="wishlistWhatsappBtn" href="https://wa.me/94759709352" target="_blank" rel="noopener" class="btn-primary full-width">
+          <span>SEND SAVED LIST TO STYLIST</span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
