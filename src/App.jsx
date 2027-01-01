@@ -14,6 +14,7 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [showAllInDefault, setShowAllInDefault] = useState(false);
+  const [isPageLoading, setIsPageLoading] = useState(true);
   const [savedIds, setSavedIds] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('lilys_wishlist') || '[]');
@@ -29,11 +30,42 @@ export default function App() {
   }, [savedIds]);
 
   useEffect(() => {
-    document.body.style.overflow = modalItem || wishlistOpen ? 'hidden' : '';
+    let cancelled = false;
+    const criticalImages = Array.from(document.querySelectorAll('.brand-logo-img, .hero-img.active'));
+
+    const imageReady = (image) =>
+      new Promise((resolve) => {
+        const decode = () => {
+          if (typeof image.decode === 'function') {
+            image.decode().then(resolve, resolve);
+          } else {
+            resolve();
+          }
+        };
+
+        if (image.complete) {
+          decode();
+        } else {
+          image.addEventListener('load', decode, { once: true });
+          image.addEventListener('error', resolve, { once: true });
+        }
+      });
+
+    Promise.all(criticalImages.map(imageReady)).then(() => {
+      if (!cancelled) setIsPageLoading(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = isPageLoading || modalItem || wishlistOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [modalItem, wishlistOpen]);
+  }, [isPageLoading, modalItem, wishlistOpen]);
 
   useEffect(() => {
     const selectors = [
@@ -90,6 +122,20 @@ export default function App() {
 
   return (
     <>
+      <div
+        className={`page-loader${isPageLoading ? '' : ' page-loader-hidden'}`}
+        role="status"
+        aria-live="polite"
+        aria-hidden={!isPageLoading}
+      >
+        <div className="page-loader-content">
+          <span className="page-loader-brand">LILY&rsquo;S</span>
+          <span className="page-loader-subbrand">BRIDALS</span>
+          <span className="page-loader-spinner" aria-hidden="true" />
+          <p>Preparing your bridal experience</p>
+        </div>
+      </div>
+
       <Header
         wishlistCount={savedIds.length}
         onOpenWishlist={() => setWishlistOpen(true)}
