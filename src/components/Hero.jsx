@@ -37,7 +37,12 @@ export default function Hero() {
           </div>
 
           <p className="hero-subtitle">
-            Every stitch tells a story, every detail creates a dream. Custom-designed bridal gowns, sarees, and couture crafted with love in Sri Lanka.
+            <span className="hero-subtitle-lead">
+              Every stitch tells a story, every detail creates a dream.
+            </span>
+            <span className="hero-subtitle-support">
+              Custom-designed bridal gowns, sarees, and couture crafted with love in Sri Lanka.
+            </span>
           </p>
 
           <div className="hero-cta-group">

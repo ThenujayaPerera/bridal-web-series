@@ -12,6 +12,11 @@ export default function EditorialBanner() {
           <div className="editorial-gradient"></div>
         </div>
         <div className="container editorial-container">
+          <div className="editorial-sakura-rain" aria-hidden="true">
+            {Array.from({ length: 8 }, (_, index) => (
+              <span className="sakura-petal" key={index} />
+            ))}
+          </div>
           <div className="editorial-content">
             <h2 className="editorial-title">
               THE ONE

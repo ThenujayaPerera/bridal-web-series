@@ -537,6 +537,22 @@ button {
   margin-bottom: 30px;
 }
 
+.hero-subtitle-lead {
+  position: relative;
+  display: block;
+  margin-bottom: 12px;
+  color: var(--rose-accent-dark);
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.4vw, 26px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.hero-subtitle-support {
+  display: block;
+}
+
 .hero-cta-group {
   display: flex;
   flex-wrap: wrap;
@@ -976,6 +992,48 @@ button {
   justify-content: flex-end;
   padding-top: 56px;
   padding-bottom: 56px;
+}
+
+.editorial-sakura-rain {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(100%, 552px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sakura-petal {
+  position: absolute;
+  top: -18px;
+  width: 16px;
+  height: 16px;
+  background: url('../assets/sakura-blossom.svg') center / contain no-repeat;
+  opacity: 0;
+  animation: sakuraFall var(--fall-duration) linear var(--fall-delay) infinite;
+}
+
+.sakura-petal:nth-child(1) { left: 7%; --fall-duration: 9s; --fall-delay: -5s; --fall-drift: 18px; }
+.sakura-petal:nth-child(2) { left: 29%; --fall-duration: 12s; --fall-delay: -2s; --fall-drift: -12px; }
+.sakura-petal:nth-child(3) { left: 53%; --fall-duration: 10s; --fall-delay: -8s; --fall-drift: 16px; }
+.sakura-petal:nth-child(4) { left: 76%; --fall-duration: 11s; --fall-delay: -4s; --fall-drift: -15px; }
+.sakura-petal:nth-child(5) { left: 17%; --fall-duration: 13s; --fall-delay: -10s; --fall-drift: 12px; }
+.sakura-petal:nth-child(6) { left: 43%; --fall-duration: 9.5s; --fall-delay: -1s; --fall-drift: -18px; }
+.sakura-petal:nth-child(7) { left: 68%; --fall-duration: 12.5s; --fall-delay: -7s; --fall-drift: 15px; }
+.sakura-petal:nth-child(8) { left: 90%; --fall-duration: 10.5s; --fall-delay: -6s; --fall-drift: -12px; }
+
+@keyframes sakuraFall {
+  0% {
+    top: -18px;
+    opacity: 0;
+    transform: translateX(0) rotate(0deg);
+  }
+  12% { opacity: 0.52; }
+  88% { opacity: 0.42; }
+  100% {
+    top: 100%;
+    opacity: 0;
+    transform: translateX(var(--fall-drift)) rotate(260deg);
+  }
 }
 
 .editorial-content {
@@ -1766,6 +1824,21 @@ button {
     flex-direction: column;
     min-height: auto;
   }
+  .editorial-sakura-rain {
+    width: 100%;
+  }
+  .sakura-petal {
+    width: 12px;
+    height: 12px;
+  }
+  .sakura-petal:nth-child(1) { --fall-drift: 6px; }
+  .sakura-petal:nth-child(2) { --fall-drift: -4px; }
+  .sakura-petal:nth-child(3) { --fall-drift: 5px; }
+  .sakura-petal:nth-child(4) { --fall-drift: -5px; }
+  .sakura-petal:nth-child(5) { --fall-drift: 4px; }
+  .sakura-petal:nth-child(6) { --fall-drift: -6px; }
+  .sakura-petal:nth-child(7) { --fall-drift: 5px; }
+  .sakura-petal:nth-child(8) { --fall-drift: -4px; }
   .editorial-container {
     justify-content: flex-start;
     padding-top: 16px;
@@ -1903,6 +1976,28 @@ button {
     transform: none;
     transition: none;
   }
+
+  .sakura-petal {
+    animation: none;
+    opacity: 0.65;
+  }
+
+  .sakura-petal:nth-child(1) { top: 8%; }
+  .sakura-petal:nth-child(2) { top: 20%; }
+  .sakura-petal:nth-child(3) { top: 32%; }
+  .sakura-petal:nth-child(4) { top: 44%; }
+  .sakura-petal:nth-child(5) { top: 56%; }
+  .sakura-petal:nth-child(6) { top: 68%; }
+  .sakura-petal:nth-child(7) { top: 80%; }
+  .sakura-petal:nth-child(8) { top: 92%; }
+  .sakura-petal:nth-child(1) { left: 7%; }
+  .sakura-petal:nth-child(2) { left: 29%; }
+  .sakura-petal:nth-child(3) { left: 53%; }
+  .sakura-petal:nth-child(4) { left: 76%; }
+  .sakura-petal:nth-child(5) { left: 17%; }
+  .sakura-petal:nth-child(6) { left: 43%; }
+  .sakura-petal:nth-child(7) { left: 68%; }
+  .sakura-petal:nth-child(8) { left: 90%; }
 }
 
 /* Floating Scroll-Triggered Social Bar */
