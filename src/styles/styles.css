@@ -133,7 +133,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 96px;
+  height: 76px;
   gap: 24px;
 }
 
@@ -145,7 +145,7 @@ button {
 
 .brand-logo-img {
   display: block;
-  width: 176px;
+  width: 140px;
   height: auto;
 }
 
