@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { HERO_SLIDES, WHATSAPP_NUMBER } from '../data/collections';
 
-export default function Hero() {
+export default function Hero({ isPageLoading }) {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -14,29 +14,29 @@ export default function Hero() {
   const activeSlide = HERO_SLIDES[current];
 
   return (
-    <section className="hero">
+    <section className={`hero${isPageLoading ? '' : ' hero-loaded'}`}>
       <div className="hero-ambient" aria-hidden="true"></div>
 
       <div className="container hero-grid">
         <div className="hero-content">
-          <div className="hero-badge-row">
+          <div className="hero-badge-row hero-intro-item">
             <span className="hero-pill">EST. 2015 • MORATUWA</span>
             <span className="hero-pill rose">11-YEAR ANNIVERSARY SALE</span>
           </div>
 
-          <h1 className="hero-title">
+          <h1 className="hero-title hero-intro-item">
             <span className="title-line">YOUR</span>
             <span className="title-line">DREAM DRESS</span>
             <span className="title-line accent-rose italic-display">Awaits.</span>
           </h1>
 
-          <div className="ornament-divider" aria-hidden="true">
+          <div className="ornament-divider hero-intro-item" aria-hidden="true">
             <span className="line"></span>
             <span className="fleur">✦</span>
             <span className="line"></span>
           </div>
 
-          <p className="hero-subtitle">
+          <p className="hero-subtitle hero-intro-item">
             <span className="hero-subtitle-lead">
               Every stitch tells a story, every detail creates a dream.
             </span>
@@ -45,7 +45,7 @@ export default function Hero() {
             </span>
           </p>
 
-          <div className="hero-cta-group">
+          <div className="hero-cta-group hero-intro-item">
             <a href="#collections" className="btn-primary">
               <span>EXPLORE COLLECTIONS</span>
               <span className="arrow">→</span>
@@ -60,7 +60,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="hero-pillars">
+          <div className="hero-pillars hero-intro-item">
             <div className="pillar">
               <strong>421+ 5-STAR</strong>
               <span>Verified Google Reviews</span>

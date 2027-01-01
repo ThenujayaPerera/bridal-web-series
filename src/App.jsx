@@ -31,6 +31,8 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
+    let hideTimeout;
+    const loadingStartedAt = Date.now();
     const criticalImages = Array.from(document.querySelectorAll('.brand-logo-img, .hero-img.active'));
 
     const imageReady = (image) =>
@@ -52,11 +54,17 @@ export default function App() {
       });
 
     Promise.all(criticalImages.map(imageReady)).then(() => {
-      if (!cancelled) setIsPageLoading(false);
+      if (cancelled) return;
+
+      const remainingDisplayTime = Math.max(0, 500 - (Date.now() - loadingStartedAt));
+      hideTimeout = window.setTimeout(() => {
+        if (!cancelled) setIsPageLoading(false);
+      }, remainingDisplayTime);
     });
 
     return () => {
       cancelled = true;
+      window.clearTimeout(hideTimeout);
     };
   }, []);
 
@@ -68,7 +76,10 @@ export default function App() {
   }, [isPageLoading, modalItem, wishlistOpen]);
 
   useEffect(() => {
+    if (isPageLoading) return;
+
     const selectors = [
+      '.hero-showcase',
       '.section-header-row',
       '.filter-tabs',
       '.product-card',
@@ -109,7 +120,7 @@ export default function App() {
     });
 
     return () => observer.disconnect();
-  }, [activeCategory, showAllInDefault, searchQuery]);
+  }, [activeCategory, showAllInDefault, searchQuery, isPageLoading]);
 
   function toggleSave(id) {
     setSavedIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
@@ -145,7 +156,7 @@ export default function App() {
       />
 
       <main>
-        <Hero />
+        <Hero isPageLoading={isPageLoading} />
         <Collections
           activeCategory={activeCategory}
           onSelectCategory={setActiveCategory}

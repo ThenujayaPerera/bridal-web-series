@@ -45,13 +45,13 @@ body {
   display: grid;
   place-items: center;
   background: var(--bg-ivory);
-  opacity: 1;
   visibility: visible;
-  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+  transform: translateY(0);
+  transition: transform 1.2s ease, visibility 0s linear 1.2s;
 }
 
 .page-loader-hidden {
-  opacity: 0;
+  transform: translateY(-100%);
   visibility: hidden;
   pointer-events: none;
 }
@@ -588,6 +588,25 @@ button {
   color: var(--ink-muted);
   line-height: 1.35;
 }
+
+.hero-intro-item {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-loaded .hero-intro-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-loaded .hero-badge-row { transition-delay: 0ms; }
+.hero-loaded .hero-title { transition-delay: 60ms; }
+.hero-loaded .hero-content .ornament-divider { transition-delay: 120ms; }
+.hero-loaded .hero-subtitle { transition-delay: 180ms; }
+.hero-loaded .hero-cta-group { transition-delay: 240ms; }
+.hero-loaded .hero-pillars { transition-delay: 300ms; }
 
 /* Right Arched Couture Showcase */
 .hero-showcase {
@@ -1227,11 +1246,12 @@ button {
 
 .story-lead {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: clamp(22px, 2.4vw, 26px);
   font-style: italic;
-  color: var(--ink-primary);
+  font-weight: 500;
+  color: var(--rose-accent-dark);
   margin: 16px 0;
-  line-height: 1.45;
+  line-height: 1.15;
 }
 
 .story-body {
@@ -1971,7 +1991,8 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal-on-scroll {
+  .reveal-on-scroll,
+  .hero-intro-item {
     opacity: 1;
     transform: none;
     transition: none;
