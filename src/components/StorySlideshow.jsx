@@ -35,16 +35,16 @@ export default function StorySlideshow() {
           onMouseLeave={() => setPaused(false)}
         >
           <div key={`main-${indices.tick}`} className={`story-main-photo story-slot ${hasRotated ? 'anim-up-in' : ''}`}>
-            <img src={mainSlide.src} alt={mainSlide.alt} />
+            <img src={mainSlide.src} alt={mainSlide.alt} loading="lazy" decoding="async" />
             <span className="photo-caption">{mainSlide.caption}</span>
           </div>
           <div className="story-sub-photos">
             <div key={`left-${indices.tick}`} className={`story-sub-slot story-slot ${hasRotated ? 'anim-left-in' : ''}`}>
-              <img src={leftSlide.src} alt={leftSlide.alt} />
+              <img src={leftSlide.src} alt={leftSlide.alt} loading="lazy" decoding="async" />
               <span className="sub-caption">{leftSlide.caption}</span>
             </div>
             <div key={`right-${indices.tick}`} className={`story-sub-slot story-slot ${hasRotated ? 'anim-right-in' : ''}`}>
-              <img src={rightSlide.src} alt={rightSlide.alt} />
+              <img src={rightSlide.src} alt={rightSlide.alt} loading="lazy" decoding="async" />
               <span className="sub-caption">{rightSlide.caption}</span>
             </div>
           </div>

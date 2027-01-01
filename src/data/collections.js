@@ -2,12 +2,6 @@ export const WHATSAPP_NUMBER = '94759709352';
 
 export const HERO_SLIDES = [
   {
-    src: '587104607_1288317540007285_6144018576222310916_n.jpg',
-    alt: "Smiling Sri Lankan bride in custom off-shoulder lace bridal gown by Lily's Bridals",
-    title: 'Lily’s Chantilly',
-    subtitle: 'Off-Shoulder Lace & Veil'
-  },
-  {
     src: '587118316_1287480116757694_1083398577399119129_n.jpg',
     alt: "Bride in cathedral-length veil and flowing gown by Lily's Bridals",
     title: 'Lily’s Amira Veil',
@@ -24,6 +18,12 @@ export const HERO_SLIDES = [
     alt: "Bride in fitted off-shoulder lace mermaid gown by Lily's Bridals",
     title: 'Lily’s Mermaid Grace',
     subtitle: 'Sculpted Floral Lace'
+  },
+  {
+    src: '587104607_1288317540007285_6144018576222310916_n.jpg',
+    alt: "Smiling Sri Lankan bride in custom off-shoulder lace bridal gown by Lily's Bridals",
+    title: 'Lily’s Chantilly',
+    subtitle: 'Off-Shoulder Lace & Veil'
   }
 ];
 

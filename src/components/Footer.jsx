@@ -3,7 +3,7 @@ export default function Footer({ onSelectCategory }) {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <img src="assets/logo.jpg" alt="Lily's Bridals Crest" className="footer-logo" />
+          <img src="assets/logo.jpg" alt="Lily's Bridals Crest" className="footer-logo" loading="lazy" decoding="async" />
           <p className="footer-tagline">
             Crafting timeless bridal elegance since 2015. Every bride deserves her dream look.
           </p>

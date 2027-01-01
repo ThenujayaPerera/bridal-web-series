@@ -79,7 +79,7 @@ export default function Collections({
               return (
                 <article key={item.id} className="product-card">
                   <div className="card-media" onClick={() => onOpenModal(item)} style={{ cursor: 'pointer' }}>
-                    <img src={item.image} alt={`${item.name} — ${item.productType}`} loading="lazy" />
+                    <img src={item.image} alt={`${item.name} — ${item.productType}`} loading="lazy" decoding="async" />
                     <span className="card-badge">{item.badge}</span>
                     <button
                       type="button"

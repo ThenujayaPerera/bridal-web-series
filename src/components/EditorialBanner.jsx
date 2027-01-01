@@ -6,6 +6,8 @@ export default function EditorialBanner() {
           <img
             src="587118316_1287480116757694_1083398577399119129_n.jpg"
             alt="Bride in cathedral-length veil and custom gown by Lily's Bridals"
+            loading="lazy"
+            decoding="async"
           />
           <div className="editorial-gradient"></div>
         </div>

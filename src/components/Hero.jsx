@@ -79,6 +79,9 @@ export default function Hero() {
                 src={slide.src}
                 alt={slide.alt}
                 className={`hero-img ${idx === current ? 'active' : ''}`}
+                loading={idx === current ? 'eager' : 'lazy'}
+                fetchPriority={idx === current ? 'high' : 'low'}
+                decoding="async"
               />
             ))}
             <div className="arch-vignette"></div>
