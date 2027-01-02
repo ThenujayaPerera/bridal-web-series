@@ -1,9 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { SHOP_SLIDES } from '../data/collections';
 
 export default function StorySlideshow() {
   const [indices, setIndices] = useState({ main: 0, left: 1, right: 2, next: 3, tick: 0 });
   const [paused, setPaused] = useState(false);
+  const [socialCounts, setSocialCounts] = useState({ facebook: 0, instagram: 0, rating: 0 });
+  const socialStatsRef = useRef(null);
 
   useEffect(() => {
     if (paused) return;
@@ -18,6 +20,46 @@ export default function StorySlideshow() {
     }, 4000);
     return () => clearInterval(timer);
   }, [paused]);
+
+  useEffect(() => {
+    const stats = socialStatsRef.current;
+    if (!stats) return;
+
+    const finalCounts = { facebook: 115000, instagram: 26900, rating: 5 };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setSocialCounts(finalCounts);
+      return;
+    }
+
+    let animationFrame;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+
+      observer.disconnect();
+      const startedAt = performance.now();
+      const duration = 1800;
+
+      const updateCounts = (now) => {
+        const progress = Math.min((now - startedAt) / duration, 1);
+        const easedProgress = 1 - Math.pow(1 - progress, 3);
+        setSocialCounts({
+          facebook: finalCounts.facebook * easedProgress,
+          instagram: finalCounts.instagram * easedProgress,
+          rating: finalCounts.rating * easedProgress
+        });
+
+        if (progress < 1) animationFrame = requestAnimationFrame(updateCounts);
+      };
+
+      animationFrame = requestAnimationFrame(updateCounts);
+    }, { threshold: 0.35 });
+
+    observer.observe(stats);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(animationFrame);
+    };
+  }, []);
 
   const mainSlide = SHOP_SLIDES[indices.main];
   const leftSlide = SHOP_SLIDES[indices.left];
@@ -68,17 +110,17 @@ export default function StorySlideshow() {
             </p>
           </div>
 
-          <div className="social-stats">
+          <div className="social-stats" ref={socialStatsRef}>
             <a href="https://www.facebook.com/colombobridalgowns" target="_blank" rel="noopener noreferrer" className="stat-box">
-              <strong>115K+</strong>
+              <strong aria-label="115K+">{Math.floor(socialCounts.facebook / 1000)}K+</strong>
               <span>Facebook Followers</span>
             </a>
             <a href="https://www.instagram.com/lilysbridals/?hl=en" target="_blank" rel="noopener noreferrer" className="stat-box">
-              <strong>26.9K+</strong>
+              <strong aria-label="26.9K+">{(socialCounts.instagram / 1000).toFixed(1)}K+</strong>
               <span>Instagram Brides</span>
             </a>
             <a href="https://share.google/oWZfPI89hvf2M3LLu" target="_blank" rel="noopener noreferrer" className="stat-box">
-              <strong>5.0 ★</strong>
+              <strong aria-label="5.0 out of 5 stars">{socialCounts.rating.toFixed(1)} ★</strong>
               <span>421 Google Reviews</span>
             </a>
           </div>
