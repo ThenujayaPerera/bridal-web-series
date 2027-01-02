@@ -1564,6 +1564,10 @@ button {
   height: 34px;
   font-size: 26px;
   line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   color: var(--ink-primary);
   background: rgba(255, 255, 255, 0.85);
   border-radius: 50%;
@@ -1867,12 +1871,35 @@ button {
   .modal-body {
     grid-template-columns: 1fr;
   }
+  .modal-close {
+    right: 7px;
+    background: rgba(255, 255, 255, 0.52);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  }
+  .modal-close-icon {
+    transform: translate(0, -5px);
+  }
   .modal-image-wrap {
     min-height: 260px;
     max-height: 340px;
   }
   .modal-details {
     padding: 24px 20px;
+  }
+}
+
+@media (min-width: 561px) and (max-width: 820px) {
+  .modal-image-wrap {
+    height: 44vh;
+    min-height: 380px;
+    max-height: 460px;
+  }
+  .modal-image-wrap img {
+    object-fit: contain;
   }
 }
 

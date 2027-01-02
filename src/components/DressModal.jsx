@@ -29,7 +29,7 @@ export default function DressModal({ item, isSaved, onClose, onToggleSave }) {
     >
       <div className="modal-card">
         <button type="button" className="modal-close" aria-label="Close modal" onClick={onClose}>
-          &times;
+          <span className="modal-close-icon" aria-hidden="true">&times;</span>
         </button>
         <div className="modal-body">
           <div className="modal-image-wrap">
